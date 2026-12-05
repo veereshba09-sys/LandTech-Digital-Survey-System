@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest: #174C38;
+  --color-forest-hover: #123D2D;
+  --color-sage: #8BAF96;
+  --color-fresh: #B7D9A8;
+  --color-canvas: #F7F9F6;
+  --color-surface: #FFFFFF;
+  --color-ink: #202923;
+  --color-muted: #77827B;
+  --color-line: #E5EAE5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D5DDD6;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #27342D;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8BAF96;
+}
+
+/* Leaflet refined overrides — isolate stacking context so Leaflet controls (z-index 1000) never overlap sticky app navigation */
+.leaflet-container {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  font-family: var(--font-sans);
+  background: #ECEFE9;
+  outline: none;
+}
+
+.dark .leaflet-container {
+  background: #121A16;
+}
+
+.leaflet-tooltip.landtech-tooltip {
+  background: #202923;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 8px 20px -4px rgba(23, 76, 56, 0.3);
+}
+
+.leaflet-tooltip.landtech-tooltip::before {
+  border-top-color: #202923;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px !important;
+  border: 1px solid #E5EAE5;
+  box-shadow: 0 12px 28px -8px rgba(32, 41, 35, 0.22) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(6px);
+  color: #77827B !important;
+  font-size: 10px !important;
+  padding: 2px 8px !important;
+  border-top-left-radius: 6px;
+}
+
+.dark .leaflet-control-attribution {
+  background: rgba(14, 20, 17, 0.82) !important;
+  color: #9AA8A0 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #174C38 !important;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #B7D9A8 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

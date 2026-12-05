@@ -1,0 +1,6 @@
+{
+  "name": "SmartLand — Digital Land Management",
+  "description": "Agricultural land survey, resurvey, boundary mapping, and parcel records management platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
